@@ -248,7 +248,7 @@ def salvar_excel(lnkArquivo, saldos, transacoes):
     
     #Lendo as informações de transação
     for t in transacoes:
-        sheet.append([t["id"], t["banco"], t["conta"], formatar_data_txt(t["data"]), t["tipo"], t["valor"], t["descricao"], t["beneficiario"], t["cheque"], t["agencia"]])
+        sheet.append([t["id"], t["banco"], t["conta"], formatar_data(t["data"]), t["tipo"], t["valor"], t["descricao"], t["beneficiario"], t["cheque"], t["agencia"]])
         sheet.cell(row=sheet.max_row, column=6).number_format = formatoValor
         tamanhoBeneficiario = max(tamanhoBeneficiario, len(t["beneficiario"]))
         tamanhoMemo = max(tamanhoMemo, len(t["descricao"]))
@@ -289,7 +289,7 @@ def processar_arquivo(lnkArquivoOfx, lnkArquivoSaida, lnkFormato):
         salvar_excel(temporario, saldos, transacoes)
 
     # Renomeando o arquivo temporário para o nome final
-    os.rename(temporario, lnkArquivoSaida)
+    os.replace(temporario, lnkArquivoSaida)
 
 def gravar_erro(lnkArquivo, lnkMensagem):
     try:
@@ -312,13 +312,13 @@ def main():
     formato_saida = sys.argv[3].lower() if len(sys.argv) == 4 else "xlsx"
 
     if formato_saida not in ("txt", "xlsx"):
-        mensagem = "Formato de saída inválido: Informe 'txt' ou 'xlsx'. Formato informado: ", formato_saida
+        mensagem = "Formato de saída inválido: Informe 'txt' ou 'xlsx'. Formato informado: {formato_saida}"
         print(mensagem)
         gravar_erro(arquivo_saida, mensagem)
         return 1
 
     if not arquivo_ofx.lower().endswith(".ofx"):
-        mensagem = "Extensão inválida, aguardando um arquivo com extensão OFX. Arquivo informado: ", arquivo_ofx
+        mensagem = "Extensão inválida, aguardando um arquivo com extensão OFX. Arquivo informado: {arquivo_ofx}"
         print(mensagem)
         gravar_erro(arquivo_saida, mensagem)
         return 1
