@@ -1,50 +1,84 @@
-# JDOfx
+# 📊 JDOfx
 
-Este programa recebe como parâmetro o caminho de um arquivo com extensão ofx e converte os dados de transações em uma planilha no formato Microsft Excel
+> Converte extratos bancários no formato **OFX** em planilhas **Microsoft Excel (.xlsx)** ou arquivos **texto**.
 
+O programa recebe o caminho de um arquivo `.ofx`, lê as transações e grava o resultado no arquivo de saída que você indicar.
 
-## Autores
+---
 
-- [@duartejd](https://github.com/DuarteJD)
+## 📑 Sumário
 
+- [Requisitos](#-requisitos)
+- [Instalação](#-instalação)
+- [Como usar](#-como-usar)
+- [Gerando um executável](#-gerando-um-executável)
+- [Autor](#-autor)
 
-### Dependencia para criação de um executável desta aplicação
+---
 
-ofxparse
->https://pypi.org/project/ofxparse/
+## 🧰 Requisitos
 
-openpyxl
->https://openpyxl.readthedocs.io/en/stable/
+- Python 3.x
+- Bibliotecas:
 
-pyinstaller  
->https://pyinstaller.org/en/stable/
+| Biblioteca | Para que serve | Documentação |
+|---|---|---|
+| `ofxparse` | Leitura e interpretação de arquivos OFX | [pypi.org/project/ofxparse](https://pypi.org/project/ofxparse/) |
+| `openpyxl` | Criação de planilhas Excel | [openpyxl.readthedocs.io](https://openpyxl.readthedocs.io/en/stable/) |
+| `pyinstaller` | Geração do executável (opcional) | [pyinstaller.org](https://pyinstaller.org/en/stable/) |
+
+---
+
+## ⚙️ Instalação
 
 ```bash
-  pip install ofxparse openpyxl pyinstaller
+pip install ofxparse openpyxl pyinstaller
 ```
 
+---
 
-### Parâmetros necessários para utilização do programa
-**Parâmetro 01**: string contendo o path do arquivo .ofx  
+## 🚀 Como usar
 
-**Parâmetro 02**: caminho completo do arquivo que será criado com o resultado do processamento
+```bash
+python main.py <arquivo_ofx> <arquivo_saida>
+```
 
+### Parâmetros
 
+| # | Parâmetro | Descrição |
+|---|---|---|
+| 1 | `arquivo_ofx` | Caminho do arquivo `.ofx` de entrada |
+| 2 | `arquivo_saida` | Caminho completo do arquivo que será criado com o resultado (`.xlsx` ou `.txt`) |
 
+### Exemplo
 
-### Exemplo de utilização
-Parâmetro 01: c:\extrato.ofx
+```bash
+python main.py c:\extrato.ofx c:\extrato.xlsx
+```
 
-Parâmetro 02: c:\extrato.xlsx
+---
 
-Comando: **python main.py c:\extrato.ofx c:\extrato.xlsx** 
+## 📦 Gerando um executável
 
+Para gerar um `.exe` que roda sem precisar do Python instalado:
 
+```bash
+pyinstaller main.py -F -n JDOfx
+```
 
-### Como criar um executável desta aplicação
-No terminal digite o comando:  
-    pyinstaller main.py -F -n JDOfx  
+| Opção | Descrição |
+|---|---|
+| `-F` | Gera **um único arquivo** executável, com todas as dependências incluídas |
+| `-n` | Nome do executável. Se não for informado, usa o nome do script principal (neste caso, `main.exe`) |
 
-<a name="my-custom-anchor-point"></a>
-    -F: Cria um único arquivo executável com todas as dependências incluídas  
-    -n: nome do arquivo executável desejado. (Padrão: nome da rotina principal, neste caso seria: main.exe)  
+O executável fica na pasta `dist/`. Depois é só usar:
+
+```bash
+JDOfx.exe c:\extrato.ofx c:\extrato.xlsx
+```
+
+---
+
+## 👤 Autor
+
+- [@DuarteJD](https://github.com/DuarteJD)
